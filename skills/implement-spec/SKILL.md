@@ -5,9 +5,13 @@ description: Use when the user has a spec and wants it built ("implement the spe
 
 # Implement Spec
 
-Build the spec in a sized subagent, then verify. Do not write the code yourself. Do not re-open the spec.
+Build the spec in a sized subagent, then verify. Do not write the code yourself. Do not re-open the spec. If a step fails, try at most one quick alternative. Else tell the user and ask what to do.
 
-If a step fails, try at most one quick alternative. Else tell the user and ask what to do.
+Narrate all through the skill:
+
+- Keep each update to one short line, such as `Builder (sonnet, high): adding parser tests`.
+- Before each major step, say what you do now. Before you start a subagent, say its role, model, effort, and purpose.
+- Run subagents in the background. While one runs, read its progress file at least every 5 minutes. Tell the user the new steps, or "no new step" with the elapsed time.
 
 ## 1. Prepare
 
@@ -34,13 +38,14 @@ Give:
 - the spec path ("read it in full first") or the pasted text, plus your gap decisions and its phase
 - the check commands: run focused checks while building and the full checks once before finishing
 - the rules: stay in scope, do not change the spec, do not commit, do not do risky actions the spec does not ask for (migrations, new dependencies), do not ask questions
+- progress: append a short line (under ~10 words) to a progress file (a new temp file outside the repo) when it starts and finishes each main step
 - the return: files changed, summary, deviations with reasons, check results, how to try it
 
 ## 4. Review
 
 - If the builder fails or reports a blocker, do not retry. Tell the user.
 - Measure the diff from the start point, with untracked files.
-- Small diff: read it yourself. Large diff (over ~500 lines or 10 files) or a hard build: start a fresh reviewer. Give it the spec, the start point, and the hard parts to focus on, not the builder's report. Use the builder's tier or higher, at high effort.
+- Small diff: read it yourself. Large diff (over ~500 lines or 10 files) or a hard build: start a fresh reviewer. Give it the spec, the start point, and the hard parts to focus on, not the builder's report. Use the builder's tier or higher, at high effort. Give it a progress file too.
 - The reviewer does not edit project files. It returns deviations, unmet criteria, and bugs, each with a file and line or a check it ran. Findings it cannot check are uncertain.
 - Run the full checks and any smoke test while the reviewer works. Read only failures and summaries.
 
