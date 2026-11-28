@@ -19,7 +19,7 @@ Narrate in one-line updates. The user sees your text, not your tool calls.
 - Spec: the pasted text, named file, or GitHub issue (`gh issue view <n> --comments`), else `SPEC.md` at the repo root. If none, stop.
 - Read the spec. Ask the user only about gaps that change the design. Decide small gaps and record them.
 - Find the test, lint, and typecheck commands (`AGENTS.md`, `README`, package scripts). Do not run them yet.
-- Ask the user in one question and wait: commit current changes (if any)? Feature branch (if on the default branch)? Draft PR? Then record `HEAD` as the start point.
+- Ask the user in one question and wait: commit current changes (if any)? New branch `<type>/<short-slug>` (e.g. `feat/`, `fix/`, `refactor/`), if on the default branch? Draft PR? Then do what the user chose (commit, branch) and record `HEAD` as the start point.
 
 ## 2. Pick the builder
 
