@@ -7,6 +7,7 @@
 - Keep only sentences that change what the agent does. Remove what is obvious, already known to the agent, or covered by another step.
 - Use plain words. Do not use internal jargon unless you define it.
 - Write the skill `description` for the agent that must decide to use the skill. Say when to use the skill and what the agent gets from it. Do not summarize how the skill works.
+- If a skill starts subagents, set the model and effort explicitly. Use only standard (`sonnet` / `terra`) or strong (`opus` / `sol`). Never use frontier (`fable` / `astra`): it costs too much.
 - When you author a skill, identify steps that a short script can do better than the agent. Suggest a script for these steps. See [Script authoring](script-authoring.md).
 - Make skills report problems, not hide them. If a step does not work, the skill can try one quick alternative. It must not use slow or expensive workarounds. It must tell the user what happened and ask what to do. This rule applies to the skill instructions only. Scripts always fail fast.
 
