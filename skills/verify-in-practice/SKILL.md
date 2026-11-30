@@ -25,7 +25,7 @@ Prove the change by running it. Read code only to choose what to run and to expl
 7. **Run.** Run each picked check on the picked target.
    - Give one user-only step per message: the command, what success looks like, and what to paste back. If a documented step fails, that is a finding.
    - Dry-run writes to shared systems. Write only after the user approves that write.
-   - A sandbox block, network, DNS, auth, or a wrong test filter is your environment, not the change. Fix it, note it, and run again.
+   - A sandbox block, network, DNS, auth, or a wrong test filter is your environment, not the change. Try one quick fix, note it, and run again once. If it still fails, tell the user what happened and ask what to do.
    - When something breaks, try the same step on the default branch before you blame the change. If the bug is already there, note it and continue.
 8. **Report.** In your response, give one line first: **works as claimed**, **works with problems**, or **doesn't work**. Then one bullet for each picked check, in plan order: ✅ ran and matched the claim, ❌ ran and contradicted the claim, or ❔ did not finish, missed the new path, or does not decide. Then these sections:
    - **Problems:** how to reproduce each one, and a suggested fix.
