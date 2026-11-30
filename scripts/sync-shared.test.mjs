@@ -57,6 +57,18 @@ test('fails when a skill folder is missing', () => {
   assert.match(result.stderr, /skills\/review-flow/);
 });
 
+test('fails when a skill has no scripts folder', () => {
+  const root = makeRoot();
+  const repo = makeRepo(root, 'shared\n');
+  rmSync(join(repo, 'skills', 'review-flow', 'scripts'), { recursive: true });
+
+  const result = run(root, ['--root', repo]);
+
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /skills\/review-flow\/scripts/);
+  assert.doesNotMatch(result.stderr, /ENOENT/);
+});
+
 function makeRoot() {
   const root = realpathSync(mkdtempSync(join(tmpdir(), 'sync-shared-')));
   tempRoots.push(root);

@@ -20,8 +20,8 @@ function main() {
     }
     for (const skill of skills) {
       const copy = join(root, 'skills', skill, 'scripts', file);
-      if (!existsSync(join(root, 'skills', skill))) {
-        throw new Error(`Skill folder is missing: skills/${skill}`);
+      if (!existsSync(join(root, 'skills', skill, 'scripts'))) {
+        throw new Error(`Skill scripts folder is missing: skills/${skill}/scripts`);
       }
       if (isSame(source, copy)) {
         continue;
