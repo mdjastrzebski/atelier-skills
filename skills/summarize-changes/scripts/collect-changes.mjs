@@ -7,7 +7,6 @@ import { basename, join, resolve } from 'node:path';
 const HELP = `Usage: node collect-changes.mjs [--diff [--lines <start>-<end>]] [target] [-- <path>...]
 
 Prints the data of a change as JSON. Does no analysis.
-The JSON field reviewGuide is "REVIEW.md" when that file exists at the repo root of the base commit, else null.
 With --diff, prints the unified diff of the change (with rename detection) instead.
 The diff includes untracked files when uncommitted changes are included.
 The diff leaves out files whose kind is not code (lockfiles, snapshots, generated, vendored).
@@ -26,7 +25,6 @@ const PR_FIELDS =
   'number,title,body,url,baseRefName,baseRefOid,headRefName,headRefOid,closingIssuesReferences';
 const GH_TIMEOUT_MS = 60_000;
 const WORKTREE = 'WORKTREE';
-const REVIEW_GUIDE = 'REVIEW.md';
 const DIFF_ARGUMENTS = ['diff', '-M', '--no-color', '--no-ext-diff'];
 
 const LOCKFILES = new Set([
@@ -78,7 +76,6 @@ function main() {
     uncommitted: resolved.uncommitted,
     pr: resolved.pr,
     prLookup: resolved.prLookup ?? null,
-    reviewGuide: hasFileAt(resolved.base, REVIEW_GUIDE, root) ? REVIEW_GUIDE : null,
     commits,
     files,
     totals: computeTotals(files),
@@ -670,10 +667,6 @@ function tryResolveCommit(ref, root) {
     root,
   );
   return result.status === 0 ? result.stdout.trim() : null;
-}
-
-function hasFileAt(commit, path, root) {
-  return runGit(['cat-file', '-e', `${commit}:${path}`], root).status === 0;
 }
 
 function commitExists(sha, root) {

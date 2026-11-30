@@ -86,18 +86,6 @@ test('default target on the default branch leaves out unpushed commits', () => {
   assert.deepEqual(Object.keys(byPath(result.files)), ['README.md']);
 });
 
-test('reviewGuide names REVIEW.md only when it exists at the base commit', () => {
-  const { root, repo } = setupRepo();
-  git(repo, root, ['switch', '-q', '-c', 'feature']);
-  commitFile(repo, root, 'REVIEW.md', 'rules\n', 'add review rules');
-  assert.equal(runJson(repo, root).reviewGuide, null);
-
-  git(repo, root, ['switch', '-q', 'main']);
-  git(repo, root, ['merge', '-q', '--ff-only', 'feature']);
-  git(repo, root, ['switch', '-q', '-c', 'next']);
-  assert.equal(runJson(repo, root).reviewGuide, 'REVIEW.md');
-});
-
 test('default target includes PR data when gh finds a PR', () => {
   const { root, repo } = setupRepo();
   git(repo, root, ['switch', '-q', '-c', 'feature']);
