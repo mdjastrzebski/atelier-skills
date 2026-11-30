@@ -1,6 +1,6 @@
 # Reviewer brief
 
-Fill in the brackets, and give the full brief to the reviewer.
+Fill in the brackets, and give the full brief to the reviewer. `[target]` is the target from step 1 of the skill, or nothing if there was none. Do not leave it out: without it, the diff is of the current checkout.
 
 ```text
 You review a code change before it is merged. Find concrete defects that the change introduces or exposes. Do not start subagents, edit files, commit, or run builds, tests, scripts, or installs. You can read files, search, and run read-only git commands.

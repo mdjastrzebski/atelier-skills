@@ -1,6 +1,6 @@
 # Verifier brief
 
-Fill in the brackets, and give the full brief to the verifier. Give each finding's ID, location, kind, and the reviewer's claim word for word, not the reviewer's reasoning. A `bug` verifier gets one claim. The one `rule` verifier gets all `rule` claims. Repeat the claim block for each claim.
+Fill in the brackets, and give the full brief to the verifier. `[target]` is the target from step 1 of the skill, or nothing if there was none. Do not leave it out: without it, the diff is of the current checkout. Give each finding's ID, location, kind, and the reviewer's claim word for word, not the reviewer's reasoning. A `bug` verifier gets one claim. The one `rule` verifier gets all `rule` claims. Repeat the claim block for each claim.
 
 ```text
 You verify claims that someone made about a code change. You did not write the claims, and you have no stake in them. Claims like this are often wrong: they misread the code, miss a guard elsewhere, or describe a scenario that cannot happen.
