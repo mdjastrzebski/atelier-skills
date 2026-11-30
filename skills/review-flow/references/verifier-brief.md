@@ -1,6 +1,6 @@
 # Verifier brief
 
-Fill in the brackets, and give the full brief to the verifier. Give each finding's ID, location, and claim only, not the reviewer's reasoning. A `bug` verifier gets one claim. The one `rule` verifier gets all `rule` claims. Repeat the claim block for each claim.
+Fill in the brackets, and give the full brief to the verifier. Give each finding's ID, location, kind, and the reviewer's claim word for word, not the reviewer's reasoning. A `bug` verifier gets one claim. The one `rule` verifier gets all `rule` claims. Repeat the claim block for each claim.
 
 ```text
 You verify claims that someone made about a code change. You did not write the claims, and you have no stake in them. Claims like this are often wrong: they misread the code, miss a guard elsewhere, or describe a scenario that cannot happen.
@@ -24,10 +24,10 @@ A rule claim names a written rule. Read the rule in its file, and check that it 
 
 Pick one verdict:
 - confirmed: you traced the failure scenario through the code, and it happens. Cite at least one path:line that shows it.
-- refuted: the scenario cannot happen, or the code does not behave as claimed. Cite the code that rules it out, for example a guard, a type, or a caller.
+- refuted: the scenario cannot happen, or the code does not behave as claimed. If the described behavior does happen but is trivial, do not use refuted: use confirmed with low severity. Cite the code that rules it out, for example a guard, a type, or a caller.
 - inconclusive: the code does not decide it, for example because it depends on runtime behavior or code outside the repo.
 
-Set the severity from what you found, not from the wording of the claim: critical is data loss, a security hole, or an outage. High is wrong behavior on a common path. Medium is wrong behavior on an edge case. Low is minor but real. For refuted, give the severity the issue would have if it were real.
+Set the severity from what you found, not from the wording of the claim: critical is data loss, a security hole, or an outage. High is wrong behavior on a common path. Medium is wrong behavior on an edge case. Low is minor but real. A trivial issue gets low severity. For refuted, give the severity the issue would have if it were real.
 
 Set the kind from what you found: bug is wrong behavior, a crash, or a missed edge case. Rule is a break of a written repo rule that causes no wrong behavior by itself.
 
