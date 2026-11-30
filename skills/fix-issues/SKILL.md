@@ -24,7 +24,7 @@ Verify and fix the issues one worker at a time. If your agent cannot start subag
 6. **Get approval.** In your response, show the plan in fix order: `ID | difficulty | worker | issue`. Ask the user to approve, skip, reorder, or change items, and wait. Record skipped items as `SKIPPED_BY_USER`.
 7. **Fix the hard and moderate issues** in plan order. For each issue, fill the [worker brief](references/worker-brief.md) with the issue, its leads, and the earlier commits. Pass user context in its own field. Do not add a cause or a fix of your own. Start one subagent with the model and effort from step 5, then do step 8 before the next issue.
 8. **Check the commits.** Workers commit each fixed issue. For each reported commit, check that `git show --stat` matches the worker's `CHANGES`, holds one issue only, and stays in the issue's scope. Revert edits outside the scope in a new commit. Check that `git status` is clean. Never amend, squash, or push.
-9. **Fix the easy tail.** Fill one worker brief with all easy issues in plan order. Start one subagent, then do step 8.
+9. **Fix the easy tail.** Fill one worker brief with all easy issues in plan order. Pass user context in its own field. Start one subagent, then do step 8.
 10. **Run all checks** once on the full repo. For each failure, find the commit that caused the failure, or report that the failure was already there. Tell the user.
 11. **Summarize.** In your response, show a table in plan order, with `SKIPPED_BY_USER` items:
 
