@@ -91,6 +91,8 @@ function run(root, args) {
   const env = Object.fromEntries(
     Object.entries(process.env).filter(([name]) => !name.startsWith('GIT_')),
   );
+  env.GIT_CONFIG_GLOBAL = '/dev/null';
+  env.GIT_CONFIG_NOSYSTEM = '1';
   return spawnSync(process.execPath, [script, ...args], {
     cwd: root,
     encoding: 'utf8',
