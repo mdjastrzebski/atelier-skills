@@ -14,9 +14,7 @@ Use the tasks that the user gave as arguments. If there are none, list the open 
 
 ## 2. Collect context
 
-For each task, find: the goal, decisions and their reasons, the user's corrections and preferences, constraints, rejected approaches and why they failed, relevant files and commands, and open questions.
-
-Keep an item only if the next agent would act differently without it. In the prompt, mark each item as "user said" or "agent inferred".
+For each task, find: the goal, decisions and their reasons, the user's corrections and preferences, constraints, rejected approaches and why they failed, relevant files and commands, and open questions. Keep an item only if the next agent would act differently without it.
 
 ## 3. Verify
 
@@ -24,7 +22,7 @@ Check that each path, name, and command still exists. Remove stale items. If com
 
 ## 4. Link the tasks
 
-If tasks depend on each other or touch the same files, say so in each affected prompt. Examples: "Start after task 2 merges." "Do not edit `foo.ts`."
+If tasks depend on each other or touch the same files, find each dependency and each shared file. Examples: "Start after task 2 merges." "Do not edit `foo.ts`."
 
 ## 5. Choose model and effort
 
@@ -33,12 +31,19 @@ If tasks depend on each other or touch the same files, say so in each affected p
 - Frontier (`fable` / `astra`): only when a strong model is likely to fail. Say why.
 - Effort: low for mechanical edits, up to high for hard debugging or design.
 
-## 6. Present
+## 6. Write the prompts
 
-Put the prompts last, with no text after them. For each task, output:
+- Use these sections, in this order: Goal, Context, Decisions, Constraints, Do not, Relevant files, Done when, Open questions. Omit empty sections.
+- Mark each item as "user said" or "agent inferred".
+- Put the task links from step 4 under Constraints.
+- Repeat shared context in each prompt that needs it.
+- Include all relevant context. The user will not read the prompt, so do not shorten it.
+- Do not refer to "this session" or "as discussed".
+
+## 7. Present
+
+Put the prompts last in your response, with no text after them. For each task, output:
 
 - A heading, for example `### 1. <task title>`.
 - One line outside the block with the model, effort, and a short reason. Example: "**Run with:** `sonnet`, medium effort. The task is well defined and touches one module."
 - One unindented block, fenced with four backticks and tagged `markdown`, that holds only the prompt.
-
-Each prompt has these sections, in this order: Goal, Context, Decisions, Constraints, Do not, Relevant files, Done when, Open questions. Omit empty sections. Repeat shared context in each prompt that needs it. Include all relevant context: the user will not read the prompt, so do not shorten it. Do not refer to "this session" or "as discussed".
