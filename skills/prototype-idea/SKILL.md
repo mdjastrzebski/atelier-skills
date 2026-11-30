@@ -1,6 +1,6 @@
 ---
 name: prototype-idea
-description: Use when the user has an idea and wants a quick prototype to see it or check that it works ("prototype this", "quick prototype", "mock this up", "spike this"). Gives working prototype-quality code after a short Q&A, and the steps to run it or find it in the app. No tests.
+description: Use when the user has an idea and wants a quick prototype to see it or check that it works ("prototype this", "quick prototype", "mock this up", "spike this"). Gives prototype-quality code and the steps to run the prototype or find it in the app.
 ---
 
 # Prototype Idea
