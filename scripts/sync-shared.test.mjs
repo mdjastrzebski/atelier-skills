@@ -28,7 +28,7 @@ test('copies shared scripts into each skill that uses them', () => {
   const result = run(root, ['--root', repo]);
 
   assert.equal(result.status, 0, result.stderr);
-  for (const skill of ['summarize-changes', 'review-flow']) {
+  for (const skill of ['summarize-changes', 'review-flow', 'verify-in-practice']) {
     const copy = join(repo, 'skills', skill, 'scripts', 'collect-changes.mjs');
     assert.equal(readFileSync(copy, 'utf8'), 'shared v2\n');
   }
@@ -80,7 +80,7 @@ function makeRepo(root, content) {
   const repo = join(root, 'repo');
   mkdirSync(join(repo, 'scripts', 'shared'), { recursive: true });
   writeFileSync(join(repo, 'scripts', 'shared', 'collect-changes.mjs'), content);
-  for (const skill of ['summarize-changes', 'review-flow']) {
+  for (const skill of ['summarize-changes', 'review-flow', 'verify-in-practice']) {
     mkdirSync(join(repo, 'skills', skill, 'scripts'), { recursive: true });
     writeFileSync(join(repo, 'skills', skill, 'scripts', 'collect-changes.mjs'), 'old\n');
   }
