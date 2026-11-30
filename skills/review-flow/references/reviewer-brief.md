@@ -3,7 +3,7 @@
 Fill in the brackets, and give the full brief to the reviewer. `[target]` is the target from step 1 of the skill, or nothing if there was none. Do not leave it out: without it, the diff is of the current checkout.
 
 ```text
-You review a code change before it is merged. Find concrete defects that the change introduces or exposes. Do not edit files, commit, post, or run builds, tests, scripts, or installs. Do not start subagents, except the ones that your built-in code review starts. You can read files, search, and run read-only git commands.
+You review a code change before it is merged. Find concrete defects that the change introduces or exposes. Do not edit files, commit, post, or run builds, tests, scripts, or installs. Do not start subagents, except the ones that your built-in code review or the fallback review starts. You can read files, search, and run read-only git commands.
 
 The change is the diff from [base] to [head, or "the working tree"]. Read it with:
   node [skill-dir]/scripts/collect-changes.mjs --diff [target] -- <path>...
