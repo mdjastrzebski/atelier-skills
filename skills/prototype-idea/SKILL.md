@@ -30,9 +30,9 @@ Decide all other details yourself. After the last answer, list the details as as
 
 ## 5. Run the prototype once
 
-Run the main flow one time with the tools you have: a command, a `curl` request, a browser, or a simulator. If no tool can reach it, only build it, and tell the user that you did not run it. If a fix needs more than a quick change, stop and tell the user what is broken.
+Run the main flow one time with the tools you have: a command, a `curl` request, a browser, or a simulator. If no tool can run the prototype, tell the user that you did not run the prototype. If a fix needs more than a quick change, stop and tell the user what is broken.
 
-## 6. Tell the user how to use it
+## 6. Tell the user how to use the prototype
 
-- How to run it: the exact command in a fenced `bash` block, or the steps to open the feature in the app (URL, screen, menu, flag).
+- How to run the prototype: the exact command in a fenced `bash` block, or the steps to open the feature in the app (URL, screen, menu, flag).
 - What to try, and what is fake or missing.
