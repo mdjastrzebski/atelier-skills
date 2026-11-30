@@ -5,6 +5,11 @@
 - Use `.mjs` files for Node.js 22.13 or later.
 - Make scripts portable: use Node.js built-in modules only, with no external dependencies, and make them work on macOS and Linux.
 
+## Shared scripts
+
+- When two or more skills need the same script, put the source and its test in `scripts/shared/`. List the skills in `SHARED` in `scripts/sync-shared.mjs`.
+- Edit only the source in `scripts/shared/`. Then run `node scripts/sync-shared.mjs` to copy it into each skill's `scripts/`. A test fails when a copy differs.
+
 ## Code style
 
 - Write code without comments.

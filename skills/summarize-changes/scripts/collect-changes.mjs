@@ -7,6 +7,7 @@ import { basename, join, resolve } from 'node:path';
 const HELP = `Usage: node collect-changes.mjs [--diff [--lines <start>-<end>]] [target] [-- <path>...]
 
 Prints the data of a change as JSON. Does no analysis.
+The JSON field reviewGuide is "REVIEW.md" when that file exists at the repo root of the base commit, else null.
 With --diff, prints the unified diff of the change (with rename detection) instead.
 The diff includes untracked files when uncommitted changes are included.
 The diff leaves out files whose kind is not code (lockfiles, snapshots, generated, vendored).
@@ -15,7 +16,8 @@ With --lines <start>-<end>, the diff shows only those diff output lines (1-based
 If lines remain after <end>, a last line "[diff continues: lines <next>-<total> of <total>]" follows.
 
 Targets:
-- nothing: current branch plus uncommitted changes, against its PR base when gh finds one, else the default branch
+- nothing: current branch plus uncommitted changes, against its PR base when gh finds one, else the default branch;
+  on the default branch: only the uncommitted changes
 - <number> or <GitHub PR URL>: that PR against its base (needs gh)
 - <A>..<B> or <A>...<B>: that git range, no uncommitted changes
 - <branch>: that branch against its PR base when gh finds one, else the default branch`;
@@ -24,6 +26,7 @@ const PR_FIELDS =
   'number,title,body,url,baseRefName,baseRefOid,headRefName,headRefOid,closingIssuesReferences';
 const GH_TIMEOUT_MS = 60_000;
 const WORKTREE = 'WORKTREE';
+const REVIEW_GUIDE = 'REVIEW.md';
 const DIFF_ARGUMENTS = ['diff', '-M', '--no-color', '--no-ext-diff'];
 
 const LOCKFILES = new Set([
@@ -75,6 +78,7 @@ function main() {
     uncommitted: resolved.uncommitted,
     pr: resolved.pr,
     prLookup: resolved.prLookup ?? null,
+    reviewGuide: hasFileAt(resolved.base, REVIEW_GUIDE, root) ? REVIEW_GUIDE : null,
     commits,
     files,
     totals: computeTotals(files),
@@ -235,6 +239,9 @@ function resolveCurrent(root) {
   if (checkout.commit === null) {
     throw new Error('HEAD has no commit yet; make a first commit');
   }
+  if (checkout.branch !== null && isDefaultBranch(checkout.branch, root)) {
+    return resolveUncommittedOnly(checkout, root);
+  }
   const lookup = checkout.branch === null ? { status: 'not_attempted' } : findPullRequest(root);
   const comparison = comparisonBase(lookup, checkout.commit, root);
   return {
@@ -245,6 +252,22 @@ function resolveCurrent(root) {
     pr: lookup.pr ?? null,
     prLookup: toPrLookup(lookup),
   };
+}
+
+function resolveUncommittedOnly(checkout, root) {
+  return {
+    base: checkout.commit,
+    baseRef: 'HEAD',
+    headCommit: checkout.commit,
+    uncommitted: hasUncommittedChanges(root),
+    pr: null,
+    prLookup: { status: 'not_attempted' },
+  };
+}
+
+function isDefaultBranch(branch, root) {
+  const defaultBranch = findDefaultBranch(root);
+  return branch === defaultBranch.name || `origin/${branch}` === defaultBranch.name;
 }
 
 function toPrLookup(lookup) {
@@ -647,6 +670,10 @@ function tryResolveCommit(ref, root) {
     root,
   );
   return result.status === 0 ? result.stdout.trim() : null;
+}
+
+function hasFileAt(commit, path, root) {
+  return runGit(['cat-file', '-e', `${commit}:${path}`], root).status === 0;
 }
 
 function commitExists(sha, root) {
