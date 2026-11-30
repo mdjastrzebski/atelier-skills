@@ -33,6 +33,9 @@ If the tasks depend on each other or touch the same files, add this to each prom
 Make the prompts the last output, with no text after them. For each task:
 
 - a heading such as `### 1. <task title>`
+- one line, outside the block, with the recommended model and effort and a short reason, for example "**Run with:** `sonnet`, medium effort. The task is well defined and touches one module."
 - one block fenced with four backticks and tagged `markdown`, not indented, with only the prompt inside
 
 Each prompt has these sections: Goal, Context, Decisions, Constraints, Do not, Relevant files, Done when, Open questions. Omit empty sections. Include all relevant context, at any length: the user will not read the prompt, so do not shorten it for a human reader. Do not refer to "this session" or "as discussed".
+
+To choose the model, use standard (`sonnet` / `terra`) for clear, well-scoped tasks and strong (`opus` / `sol`) for design work, ambiguity, or wide changes. Recommend frontier (`fable` / `astra`) only when a strong model is likely to fail, and say why. Set effort from low (mechanical edits) to high (hard debugging or design).
