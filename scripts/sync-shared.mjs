@@ -8,7 +8,12 @@ const HELP = `Usage: node scripts/sync-shared.mjs [--check] [--root <repo>]
 Copies each shared script in scripts/shared/ to the skills that use it.
 With --check, copies nothing and fails when a copy is missing or differs.`;
 
-const SHARED = [{ file: 'collect-changes.mjs', skills: ['summarize-changes', 'review-flow'] }];
+const SHARED = [
+  {
+    file: 'collect-changes.mjs',
+    skills: ['summarize-changes', 'review-flow', 'verify-in-practice'],
+  },
+];
 
 function main() {
   const { check, root } = parseArguments(process.argv.slice(2));
