@@ -617,6 +617,20 @@ test('fails when there is no default branch', () => {
   assert.match(result.stderr, /default branch/);
 });
 
+test('default target uses the PR base when there is no default branch', () => {
+  const { root, repo } = setupRepo({ branch: 'trunk' });
+  const base = git(repo, root, ['rev-parse', 'HEAD']);
+  git(repo, root, ['switch', '-q', '-c', 'feature']);
+  commitFile(repo, root, 'a.txt', 'a\n', 'add a');
+  installFakeGh(root, pullRequestJson({ number: 5, headRefName: 'feature', baseRefName: 'trunk' }));
+
+  const result = runJson(repo, root);
+
+  assert.equal(result.base, base);
+  assert.equal(result.baseRef, 'trunk');
+  assert.equal(result.pr.number, 5);
+});
+
 test('unknown ref fails with a non-zero exit', () => {
   const { root, repo } = setupRepo();
   for (const target of ['no-such-branch', 'main..no-such-branch']) {

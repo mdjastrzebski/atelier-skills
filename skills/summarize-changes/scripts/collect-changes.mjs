@@ -263,7 +263,10 @@ function resolveUncommittedOnly(checkout, root) {
 }
 
 function isDefaultBranch(branch, root) {
-  const defaultBranch = findDefaultBranch(root);
+  const defaultBranch = tryFindDefaultBranch(root);
+  if (defaultBranch === null) {
+    return false;
+  }
   return branch === defaultBranch.name || `origin/${branch}` === defaultBranch.name;
 }
 
@@ -373,6 +376,14 @@ function findPullRequestBase(data, root) {
 }
 
 function findDefaultBranch(root) {
+  const defaultBranch = tryFindDefaultBranch(root);
+  if (defaultBranch === null) {
+    throw new Error('Cannot find the default branch: no origin/HEAD, main, or master');
+  }
+  return defaultBranch;
+}
+
+function tryFindDefaultBranch(root) {
   const symbolic = runGit(['symbolic-ref', '--quiet', '--short', 'refs/remotes/origin/HEAD'], root);
   const candidates = symbolic.status === 0 ? [symbolic.stdout.trim()] : [];
   candidates.push('main', 'master');
@@ -382,7 +393,7 @@ function findDefaultBranch(root) {
       return { name: candidate, commit };
     }
   }
-  throw new Error('Cannot find the default branch: no origin/HEAD, main, or master');
+  return null;
 }
 
 function readCheckout(root) {
