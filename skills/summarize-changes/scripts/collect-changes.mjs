@@ -15,7 +15,8 @@ With --lines <start>-<end>, the diff shows only those diff output lines (1-based
 If lines remain after <end>, a last line "[diff continues: lines <next>-<total> of <total>]" follows.
 
 Targets:
-- nothing: current branch plus uncommitted changes, against its PR base when gh finds one, else the default branch
+- nothing: current branch plus uncommitted changes, against its PR base when gh finds one, else the default branch;
+  on the default branch: only the uncommitted changes
 - <number> or <GitHub PR URL>: that PR against its base (needs gh)
 - <A>..<B> or <A>...<B>: that git range, no uncommitted changes
 - <branch>: that branch against its PR base when gh finds one, else the default branch`;
@@ -235,6 +236,9 @@ function resolveCurrent(root) {
   if (checkout.commit === null) {
     throw new Error('HEAD has no commit yet; make a first commit');
   }
+  if (checkout.branch !== null && isDefaultBranch(checkout.branch, root)) {
+    return resolveUncommittedOnly(checkout, root);
+  }
   const lookup = checkout.branch === null ? { status: 'not_attempted' } : findPullRequest(root);
   const comparison = comparisonBase(lookup, checkout.commit, root);
   return {
@@ -247,11 +251,26 @@ function resolveCurrent(root) {
   };
 }
 
+function resolveUncommittedOnly(checkout, root) {
+  return {
+    base: checkout.commit,
+    baseRef: 'HEAD',
+    headCommit: checkout.commit,
+    uncommitted: hasUncommittedChanges(root),
+    pr: null,
+    prLookup: { status: 'not_attempted' },
+  };
+}
+
+function isDefaultBranch(branch, root) {
+  const defaultBranch = tryFindDefaultBranch(root);
+  return defaultBranch !== null && [branch, `origin/${branch}`].includes(defaultBranch.name);
+}
+
 function toPrLookup(lookup) {
   return { status: lookup.status, ...(lookup.message ? { message: lookup.message } : {}) };
 }
 
-/** PR base when one is found, otherwise the default branch. */
 function comparisonBase(lookup, headCommit, root) {
   if (lookup.status === 'found') {
     return pullRequestComparison(lookup.data, headCommit, root);
@@ -353,6 +372,14 @@ function findPullRequestBase(data, root) {
 }
 
 function findDefaultBranch(root) {
+  const defaultBranch = tryFindDefaultBranch(root);
+  if (defaultBranch === null) {
+    throw new Error('Cannot find the default branch: no origin/HEAD, main, or master');
+  }
+  return defaultBranch;
+}
+
+function tryFindDefaultBranch(root) {
   const symbolic = runGit(['symbolic-ref', '--quiet', '--short', 'refs/remotes/origin/HEAD'], root);
   const candidates = symbolic.status === 0 ? [symbolic.stdout.trim()] : [];
   candidates.push('main', 'master');
@@ -362,7 +389,7 @@ function findDefaultBranch(root) {
       return { name: candidate, commit };
     }
   }
-  throw new Error('Cannot find the default branch: no origin/HEAD, main, or master');
+  return null;
 }
 
 function readCheckout(root) {

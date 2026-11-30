@@ -69,6 +69,23 @@ test('default target on the default branch with no commits ahead shows only unco
   assert.deepEqual(Object.keys(byPath(result.files)), ['README.md']);
 });
 
+test('default target on the default branch leaves out unpushed commits', () => {
+  const { root, repo } = setupRepo();
+  git(repo, root, ['update-ref', 'refs/remotes/origin/main', 'HEAD']);
+  git(repo, root, ['symbolic-ref', 'refs/remotes/origin/HEAD', 'refs/remotes/origin/main']);
+  const head = commitFile(repo, root, 'unpushed.txt', 'u\n', 'add unpushed');
+  writeFileSync(join(repo, 'README.md'), 'hello\nmore\n');
+  writeFakeGh(root, 'echo "gh must not run" >&2\nexit 1\n');
+
+  const result = runJson(repo, root);
+
+  assert.equal(result.base, head);
+  assert.equal(result.baseRef, 'HEAD');
+  assert.deepEqual(result.commits, []);
+  assert.deepEqual(result.prLookup, { status: 'not_attempted' });
+  assert.deepEqual(Object.keys(byPath(result.files)), ['README.md']);
+});
+
 test('default target includes PR data when gh finds a PR', () => {
   const { root, repo } = setupRepo();
   git(repo, root, ['switch', '-q', '-c', 'feature']);
@@ -85,6 +102,7 @@ test('default target includes PR data when gh finds a PR', () => {
 
 test('default target continues without PR data when gh is missing', () => {
   const { root, repo } = setupRepo();
+  git(repo, root, ['switch', '-q', '-c', 'feature']);
   const result = runJson(repo, root, { withoutGh: true });
   assert.equal(result.pr, null);
   assert.deepEqual(result.prLookup, { status: 'gh_missing' });
@@ -92,6 +110,7 @@ test('default target continues without PR data when gh is missing', () => {
 
 test('default target reports a gh lookup failure', () => {
   const { root, repo } = setupRepo();
+  git(repo, root, ['switch', '-q', '-c', 'feature']);
   writeFakeGh(root, 'echo "authentication failed" >&2\nexit 1\n');
   const result = runJson(repo, root);
   assert.deepEqual(result.prLookup, { status: 'error', message: 'authentication failed' });
@@ -596,6 +615,20 @@ test('fails when there is no default branch', () => {
   const result = run(repo, root);
   assert.notEqual(result.status, 0);
   assert.match(result.stderr, /default branch/);
+});
+
+test('default target uses the PR base when there is no default branch', () => {
+  const { root, repo } = setupRepo({ branch: 'trunk' });
+  const base = git(repo, root, ['rev-parse', 'HEAD']);
+  git(repo, root, ['switch', '-q', '-c', 'feature']);
+  commitFile(repo, root, 'a.txt', 'a\n', 'add a');
+  installFakeGh(root, pullRequestJson({ number: 5, headRefName: 'feature', baseRefName: 'trunk' }));
+
+  const result = runJson(repo, root);
+
+  assert.equal(result.base, base);
+  assert.equal(result.baseRef, 'trunk');
+  assert.equal(result.pr.number, 5);
 });
 
 test('unknown ref fails with a non-zero exit', () => {
