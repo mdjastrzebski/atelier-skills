@@ -264,10 +264,7 @@ function resolveUncommittedOnly(checkout, root) {
 
 function isDefaultBranch(branch, root) {
   const defaultBranch = tryFindDefaultBranch(root);
-  if (defaultBranch === null) {
-    return false;
-  }
-  return branch === defaultBranch.name || `origin/${branch}` === defaultBranch.name;
+  return defaultBranch !== null && [branch, `origin/${branch}`].includes(defaultBranch.name);
 }
 
 function toPrLookup(lookup) {
