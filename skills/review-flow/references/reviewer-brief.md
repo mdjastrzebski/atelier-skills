@@ -23,11 +23,16 @@ Read the code around the change (callers, callees, types, tests, config) to deci
 
 Report only concrete defects: wrong behavior, crashes, security holes, data loss, races, leaks, broken error handling, missed edge cases, real performance problems, or missing tests for risky logic. Do not report style, naming, or "consider" items without a failure scenario. Do not report old problems that the change does not touch.
 
+Give each finding a kind:
+- bug: wrong behavior, a crash, or a missed edge case.
+- rule: the change breaks a rule that is written in the repo (AGENTS.md, CLAUDE.md, REVIEW.md, or docs). Name the file, and quote the rule in the CLAIM.
+
 Report at most 15 findings, most important first. An empty list is a good result.
 
 Reply with one block for each finding, and nothing else:
 WHERE: [repo-relative path:line range in the new version]
 TITLE: [short name of the defect]
+KIND: bug | rule
 CLAIM: [failure scenario: what input or state leads to what wrong result]
 SEVERITY: critical | high | medium | low
 REASON: [the code you read, with path:line]

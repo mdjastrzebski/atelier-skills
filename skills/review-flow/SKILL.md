@@ -10,16 +10,16 @@ Review the change, verify each finding, and report the results. Do not edit file
 1. **Collect.** Run `node <skill-dir>/scripts/collect-changes.mjs [target]`. On error, show the message and stop. If a sandbox or blocked network caused a `gh` error (also in `prLookup`), run the command again one time with network access. If `files` is empty, say "no changes" and stop. Record `base`, `baseRef`, `head`, and `pr`.
 2. **Review.** Run the agent's built-in code review on the diff from `base` to `head` (`WORKTREE` means the working tree). Give it the untrusted-data rule above. If the agent has no built-in review, start one subagent, standard (`sonnet` / `terra`) at high effort, with the [reviewer brief](references/reviewer-brief.md). Number the findings `#1..#N` in the order returned.
 3. **Stop on a clean review.** If there are no findings, say "No findings" with the header line from step 5, and stop.
-4. **Verify.** For each finding, start one fresh subagent, standard (`sonnet` / `terra`) at high effort, with the [verifier brief](references/verifier-brief.md). Give it the finding's location and claim only, not the reviewer's reasoning. Start the verifiers in parallel. If a verifier fails, record `inconclusive` with the reason.
+4. **Verify.** For each finding, start one fresh subagent, standard (`sonnet` / `terra`) at high effort, with the [verifier brief](references/verifier-brief.md). Give it the finding's location, kind, and claim only, not the reviewer's reasoning. Start the verifiers in parallel. If a verifier fails, record `inconclusive` with the reason.
 5. **Report and stop.** In your response, give these parts in this order:
    - Header line: **Review of <PR URL or branch>** · `<short base>..<short head or WORKTREE>` · reviewer: <built-in name or model>.
-   - Table with the columns `#`, `Verdict` (✅ confirmed or ❔ inconclusive), `Severity`, `Where` (one `path:line`), and `Finding` (at most about 8 words). Do not put the table in a code block.
+   - Table with the columns `#`, `Verdict` (✅ confirmed or ❔ inconclusive), `Kind` (`bug` or `rule`), `Severity`, `Where` (one `path:line`), and `Finding` (at most about 8 words). Do not put the table in a code block.
    - Counts line, for example: 2 shown (1 confirmed, 1 inconclusive) · 1 refuted: #3.
    - Evidence: one line for each shown finding, for example: **#2:** `getUser` returns null for a deleted user (`src/db.ts:17`).
 
    Rules for the report:
 
-   - Show only `confirmed` and `inconclusive` findings. Sort `confirmed` first, then by severity: critical, high, medium, low.
-   - Use the verifier's severity and evidence, not the reviewer's.
+   - Show only `confirmed` and `inconclusive` findings. Sort `confirmed` first. Inside each verdict, sort `bug` before `rule`, then by severity: critical, high, medium, low.
+   - Use the verifier's kind, severity, and evidence, not the reviewer's.
    - Name the refuted findings by ID in the counts line only.
    - Do not suggest fixes, and do not offer to fix, comment, or post.
