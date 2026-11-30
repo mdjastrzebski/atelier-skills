@@ -1,9 +1,6 @@
 # Worker brief
 
-Fill in the brackets, and give the full brief to the worker. Do not change the order: all workers then share the same prompt start, and the tool can cache that start.
-
-- Single-issue worker: one issue, `Commit: no`.
-- Easy-tail worker: all easy issues in plan order, `Commit: yes`.
+Fill in the brackets, and give the full brief to the worker. A hard or moderate worker gets one issue. The tail worker gets all easy issues in plan order.
 
 ```text
 You verify and fix the issues below, in the given order. Do not start subagents, push, or switch branches.
@@ -19,8 +16,8 @@ For each issue:
    - INVALID: the issue is not real.
    - NOT_WORTH_FIXING: real, but the fix costs more than it gives (risk, churn, scope).
 3. For VALID or PARTIAL, make the smallest full fix. Add or update a test if the area has tests.
-4. Run the fast checks on the full repo, and the expensive checks only for the changed area. Ignore the failures in "Already failing". If you cannot fix the issue cleanly, or the checks fail, undo your edits for this issue and report FAILED.
-5. If "Commit: yes", commit only this issue's files in the commit style. For PARTIAL, put the corrected issue in the body. Never amend or squash. If "Commit: no", do not commit.
+4. Run the cheap checks (lint, typecheck) on the full repo, and the slow checks (tests) only for the changed area. Failures that also occur without your edits do not count. If you cannot fix the issue cleanly, or the checks fail, undo your edits for this issue and report FAILED.
+5. For VALID or PARTIAL, commit only this issue's files, with a readable one-line subject. For PARTIAL, put the corrected issue in the body. Never amend or squash. For other verdicts, leave no edits.
 
 Reply with one block for each issue, and no diffs or logs:
 ID: [issue ID]
@@ -29,21 +26,17 @@ ISSUE: [corrected issue for PARTIAL, else "same"]
 REASON: [1-3 sentences of evidence]
 CHANGES: [files and what changed, or "none"]
 CHECKS: [commands and results, or "none"]
-COMMIT: [SHA and subject if you committed, else a suggested subject, or "none"]
+COMMIT: [SHA and subject, or "none"]
 
 Repo: [repo], branch [branch]
-Fast checks: [commands]
-Expensive checks: [commands]
-Already failing: [fast check failures from preflight, or "none"]
-Commit style: [style]
-Commit: [yes | no]
+Checks: [commands]
 
 Earlier commits in this batch:
 [SHA subject (files), one per line, or "none"]
 
 Issues:
 [for each issue:
-Issue [ID] ([difficulty], [severity]):
+Issue [ID] ([difficulty]):
 [issue text as the user gave it]
 Leads: [files and symbols, or "none"]]
 ```
