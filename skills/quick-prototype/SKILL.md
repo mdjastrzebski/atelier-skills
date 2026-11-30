@@ -12,7 +12,8 @@ Build the smallest thing that lets the user see or check the idea. Speed is more
 - Ask one question per message, 8 at most. Never ask what the code can answer.
 - Ask only about decisions that change what you build, for example the question the prototype must answer, the main flow, and where it lives.
 - Cover different aspects of the idea, so that the user thinks about parts they did not consider, for example who uses it, what success looks like, and the hardest case.
-- Give options for each question and mark one as recommended.
+- When reasonable best-practice choices exist, for example which tool or library to use, give up to 3 distinct options plus "Other". Mark one option as recommended.
+- When no best practice exists, for example what success looks like, ask an open question with no options.
 - Decide all other details yourself. After the last answer, list them as assumptions in one short message, then build.
 
 ## 2. Build
