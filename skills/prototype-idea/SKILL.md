@@ -26,7 +26,7 @@ Decide all other details yourself. After the last answer, list the details as as
 
 - Hardcoded data, stubs, and mocks are permitted.
 - Do not write tests. Do not refactor nearby code. Do not commit.
-- Keep the prototype separate from production code when possible.
+- Put the prototype in `prototype/<idea-name>/` at the repo root. If the idea must live inside the app, put the code behind a flag or on a separate route.
 
 ## 5. Run the prototype once
 
