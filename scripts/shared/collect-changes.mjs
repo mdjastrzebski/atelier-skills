@@ -274,7 +274,6 @@ function toPrLookup(lookup) {
   return { status: lookup.status, ...(lookup.message ? { message: lookup.message } : {}) };
 }
 
-/** PR base when one is found, otherwise the default branch. */
 function comparisonBase(lookup, headCommit, root) {
   if (lookup.status === 'found') {
     return pullRequestComparison(lookup.data, headCommit, root);
