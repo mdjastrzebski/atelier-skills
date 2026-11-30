@@ -7,47 +7,25 @@ description: Use when the user has an idea and wants a quick prototype to see it
 
 Build the smallest thing that lets the user see or check the idea. Speed is more important than polish.
 
-## 1. Ground yourself
+## 1. Ask the key questions
 
-Read only enough of the codebase to know where the prototype goes, how the project runs, and which patterns to reuse. If there is no codebase, select the simplest stack for the idea. Never ask what the code can answer.
-
-## 2. Ask the key questions
-
-- Ask 8 questions at most, all in one message.
-- Ask only about decisions that change what you build: the question the prototype must answer, the main user flow, where the prototype lives, and hard constraints.
+- Ask one question per message, 8 at most. Never ask what the code can answer.
+- Ask only about decisions that change what you build, for example the question the prototype must answer, the main flow, and where it lives.
+- Cover different aspects of the idea, so that the user thinks about parts they did not consider, for example who uses it, what success looks like, and the hardest case.
 - Give options for each question and mark one as recommended.
-- Decide all other details yourself and record them as assumptions.
-- If the idea is already clear, or the user says "you decide", skip to step 3.
+- Decide all other details yourself. After the last answer, list them as assumptions in one short message, then build.
 
-## 3. Confirm the plan
+## 2. Build
 
-Show the plan in 3–5 bullets: what you build, where, what you fake or leave out, and the assumptions. Wait for a "go". If the user asks for changes, change the plan and show it again.
+- Hardcoded data, stubs, and mocks are permitted.
+- Do not write tests. Do not refactor nearby code. Do not commit.
+- Keep the prototype separate from production code when possible.
 
-## 4. Build
+## 3. Run it once
 
-- Use the shortest path that works: hardcoded data, stubs, and mocks are permitted.
-- Do not write tests. Do not refactor nearby code.
-- Keep the prototype separate from production code when possible, for example a new file, route, flag, or `prototype/` folder.
-- Do not commit. The user decides if the prototype stays.
+Run the main flow one time with the tools you have: a command, a `curl` request, a browser, or a simulator. If no tool can reach it, only build it, and tell the user that you did not run it. If a fix needs more than a quick change, stop and tell the user what is broken.
 
-## 5. Run it once
+## 4. Tell the user how to use it
 
-Run the main flow one time with the tools you have:
-
-- CLI or script: run the command with sample input and read the output.
-- Server or API: start it in the background, send one request with `curl`, then stop it.
-- Web UI: start the dev server, open the page in a browser tool, do the main flow, and take a screenshot.
-- Mobile or desktop app: build it, and drive it with a simulator or screen tool if you have one.
-- No tool can reach it, for example a device or a manual login: only build or type-check it. Tell the user that you did not run it.
-
-If it fails, fix the error. If a fix needs more than a quick change, stop and tell the user what is broken.
-
-## 6. Tell the user how to use it
-
-Give these items:
-
-- How to run it: the exact shell command in a fenced `bash` block, or the steps to open the feature in the app or system (URL, screen, menu, flag).
-- What to try: the main flow, in 2–4 steps.
-- What is fake or missing.
-- Files that you added or changed.
-- Next options: change the prototype, harden it with tests, or delete it.
+- How to run it: the exact command in a fenced `bash` block, or the steps to open the feature in the app (URL, screen, menu, flag).
+- What to try, and what is fake or missing.
