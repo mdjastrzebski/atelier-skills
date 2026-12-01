@@ -16,7 +16,7 @@ VERDICT:
 - refuted: the problem cannot happen, or the rule does not exist or is not broken.
 - inconclusive: the code does not decide it, for example runtime behavior or code outside the repo.
 
-SEVERITY: critical (data loss, a security hole, or an outage), high (wrong behavior on a common path), medium (wrong behavior on an edge case), or low (minor but real, or a broken rule with no wrong behavior).
+SEVERITY: critical (data loss, a security hole, or an outage), high (wrong behavior on a common path), medium (wrong behavior on an edge case), or low (minor but real, or a broken rule with no wrong behavior). For a finding about instruction text (a skill, prompt, or doc), rate the wrong behavior of an agent or reader who follows the text.
 
 Reply with only this block for each finding, in the order given, with a blank line between blocks:
 ID: [Fn]
