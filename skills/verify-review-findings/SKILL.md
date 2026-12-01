@@ -1,6 +1,6 @@
 ---
 name: verify-review-findings
-description: Use when the user has code review findings (from any review tool, bot, or person) and wants to know which ones are real before acting on them or posting them to a PR ("verify these findings", "check this review"). Checks each finding against the reviewed code and its diff. Gives a table of confirmed, inconclusive, and refuted findings with evidence. Does not fix, commit, or post anything.
+description: Use when the user has code review findings (from any review tool, bot, or person) and wants to know which ones are real before acting on them or posting them to a PR ("verify these findings", "check this review"). Gives a table of confirmed, inconclusive, and refuted findings with evidence. Does not fix, commit, or post anything.
 ---
 
 # Verify Review Findings
