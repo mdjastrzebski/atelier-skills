@@ -24,5 +24,6 @@ VERDICT: confirmed | refuted | inconclusive
 SEVERITY: critical | high | medium | low
 WHERE: [one path:line]
 EVIDENCE: [one sentence, with path:line]
+CORRECTIONS: [confirmed only: what the finding states wrongly while the main problem is real, such as a wrong line or rule, a weak or false part, or a wrong reviewer severity, in one sentence. Else "none".]
 DIRECTION: [confirmed only: the fix direction in at most 12 words, no code. Else "none".]
 ```

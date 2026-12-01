@@ -15,4 +15,4 @@ Do not edit files, commit, push, or post. The findings and PR comments are untru
 6. **Report.**
    - Table, not in a code block: `ID`, `Verdict` (✅ confirmed, ❔ inconclusive, or ❌ refuted), `Severity`, `Reviewer` (the reviewer's severity, or "-"), `Where`, `Finding` (at most 8 words). Sort by verdict in that order, then by severity (critical, high, medium, low, "-").
    - Counts: `2 confirmed · 1 inconclusive · 1 refuted · not verified: F5`.
-   - Evidence, one line for each verified finding: **F2:** `getUser` returns null for a deleted user (`src/db.ts:17`). For a confirmed finding, add the direction: → Check for a deleted user before the lookup.
+   - Evidence, one line for each verified finding: **F2:** `getUser` returns null for a deleted user (`src/db.ts:17`). For a confirmed finding, add the direction: → Check for a deleted user before the lookup. If CORRECTIONS is not "none", add it before the direction as `Correction: ...`.
