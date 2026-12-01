@@ -28,7 +28,7 @@ test('copies shared scripts into each skill that uses them', () => {
   const result = run(root, ['--root', repo]);
 
   assert.equal(result.status, 0, result.stderr);
-  for (const skill of ['summarize-changes', 'verify-findings', 'verify-in-practice']) {
+  for (const skill of ['summarize-changes', 'verify-review-findings', 'verify-in-practice']) {
     const copy = join(repo, 'skills', skill, 'scripts', 'collect-changes.mjs');
     assert.equal(readFileSync(copy, 'utf8'), 'shared v2\n');
   }
@@ -37,35 +37,35 @@ test('copies shared scripts into each skill that uses them', () => {
 test('--check fails and copies nothing when a copy differs', () => {
   const root = makeRoot();
   const repo = makeRepo(root, 'shared v2\n');
-  const copy = join(repo, 'skills', 'verify-findings', 'scripts', 'collect-changes.mjs');
+  const copy = join(repo, 'skills', 'verify-review-findings', 'scripts', 'collect-changes.mjs');
 
   const result = run(root, ['--check', '--root', repo]);
 
   assert.notEqual(result.status, 0);
-  assert.match(result.stderr, /skills\/verify-findings\/scripts\/collect-changes\.mjs/);
+  assert.match(result.stderr, /skills\/verify-review-findings\/scripts\/collect-changes\.mjs/);
   assert.equal(readFileSync(copy, 'utf8'), 'old\n');
 });
 
 test('fails when a skill folder is missing', () => {
   const root = makeRoot();
   const repo = makeRepo(root, 'shared\n');
-  rmSync(join(repo, 'skills', 'verify-findings'), { recursive: true });
+  rmSync(join(repo, 'skills', 'verify-review-findings'), { recursive: true });
 
   const result = run(root, ['--root', repo]);
 
   assert.notEqual(result.status, 0);
-  assert.match(result.stderr, /skills\/verify-findings/);
+  assert.match(result.stderr, /skills\/verify-review-findings/);
 });
 
 test('fails when a skill has no scripts folder', () => {
   const root = makeRoot();
   const repo = makeRepo(root, 'shared\n');
-  rmSync(join(repo, 'skills', 'verify-findings', 'scripts'), { recursive: true });
+  rmSync(join(repo, 'skills', 'verify-review-findings', 'scripts'), { recursive: true });
 
   const result = run(root, ['--root', repo]);
 
   assert.notEqual(result.status, 0);
-  assert.match(result.stderr, /skills\/verify-findings\/scripts/);
+  assert.match(result.stderr, /skills\/verify-review-findings\/scripts/);
   assert.doesNotMatch(result.stderr, /ENOENT/);
 });
 
@@ -80,7 +80,7 @@ function makeRepo(root, content) {
   const repo = join(root, 'repo');
   mkdirSync(join(repo, 'scripts', 'shared'), { recursive: true });
   writeFileSync(join(repo, 'scripts', 'shared', 'collect-changes.mjs'), content);
-  for (const skill of ['summarize-changes', 'verify-findings', 'verify-in-practice']) {
+  for (const skill of ['summarize-changes', 'verify-review-findings', 'verify-in-practice']) {
     mkdirSync(join(repo, 'skills', skill, 'scripts'), { recursive: true });
     writeFileSync(join(repo, 'skills', skill, 'scripts', 'collect-changes.mjs'), 'old\n');
   }
