@@ -11,7 +11,7 @@ With --check, copies nothing and fails when a copy is missing or differs.`;
 const SHARED = [
   {
     file: 'collect-changes.mjs',
-    skills: ['summarize-changes', 'verify-review-findings', 'verify-in-practice'],
+    skills: ['summarize-changes', 'verify-in-practice'],
   },
 ];
 
