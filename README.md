@@ -12,44 +12,46 @@ This links every skill as a global user skill. See [docs/install.md](docs/instal
 
 ## Skills
 
-Skills marked with \* run only when you call them by name (for example, `/handoff-task`).
+- ✅ Stable: well tested in daily use.
+- 🧪 Experimental: work in progress, can change.
+- \*: runs only when you call it by name (for example, `/handoff-task`).
 
 ### Define
 
-| Skill                                   | Use it when…                                                             |
-| --------------------------------------- | ------------------------------------------------------------------------ |
-| [prepare-spec](skills/prepare-spec)     | You have a rough idea and want an approved `SPEC.md` an agent can build. |
-| [prototype-idea](skills/prototype-idea) | You want a quick spike to see an idea work or explore solutions.         |
+| Skill                                   | Use it when…                                                             | Status          |
+| --------------------------------------- | ------------------------------------------------------------------------ | --------------- |
+| [prepare-spec](skills/prepare-spec)     | You have a rough idea and want an approved `SPEC.md` an agent can build. | ✅ Stable       |
+| [prototype-idea](skills/prototype-idea) | You want a quick spike to see an idea work or explore solutions.         | 🧪 Experimental |
 
 ### Build
 
-| Skill                                   | Use it when…                                                                    |
-| --------------------------------------- | ------------------------------------------------------------------------------- |
-| [implement-spec](skills/implement-spec) | You have a spec (file, paste, or GitHub issue) and want it built and verified.  |
-| [fix-issues](skills/fix-issues)         | You have a list of bugs, TODOs, or review findings to fix one commit at a time. |
+| Skill                                   | Use it when…                                                                    | Status    |
+| --------------------------------------- | ------------------------------------------------------------------------------- | --------- |
+| [implement-spec](skills/implement-spec) | You have a spec (file, paste, or GitHub issue) and want it built and verified.  | ✅ Stable |
+| [fix-issues](skills/fix-issues)         | You have a list of bugs, TODOs, or review findings to fix one commit at a time. | ✅ Stable |
 
 ### Verify
 
-| Skill                                                   | Use it when…                                                      |
-| ------------------------------------------------------- | ----------------------------------------------------------------- |
-| [summarize-changes](skills/summarize-changes)           | You want a one-screen overview of a PR, branch, or local changes. |
-| [verify-in-practice](skills/verify-in-practice)         | You want proof that a change does what it claims, by running it.  |
-| [verify-review-findings](skills/verify-review-findings) | You got review comments and want to know which ones are real.     |
+| Skill                                                   | Use it when…                                                      | Status    |
+| ------------------------------------------------------- | ----------------------------------------------------------------- | --------- |
+| [summarize-changes](skills/summarize-changes)           | You want a one-screen overview of a PR, branch, or local changes. | ✅ Stable |
+| [verify-in-practice](skills/verify-in-practice)         | You want proof that a change does what it claims, by running it.  | ✅ Stable |
+| [verify-review-findings](skills/verify-review-findings) | You got review comments and want to know which ones are real.     | ✅ Stable |
 
 ### Tooling
 
-| Skill                                       | Use it when…                                                     |
-| ------------------------------------------- | ---------------------------------------------------------------- |
-| [prepare-worktree](skills/prepare-worktree) | You want a ready git worktree for parallel work on a branch.     |
-| [handoff-task](skills/handoff-task) \*      | You want copy-ready prompts to hand tasks off to other agents.   |
-| [post-to-gh](skills/post-to-gh) \*          | You want to share session findings as a GitHub comment or issue. |
+| Skill                                       | Use it when…                                                     | Status          |
+| ------------------------------------------- | ---------------------------------------------------------------- | --------------- |
+| [prepare-worktree](skills/prepare-worktree) | You want a ready git worktree for parallel work on a branch.     | 🧪 Experimental |
+| [handoff-task](skills/handoff-task) \*      | You want copy-ready prompts to hand tasks off to other agents.   | 🧪 Experimental |
+| [post-to-gh](skills/post-to-gh) \*          | You want to share session findings as a GitHub comment or issue. | 🧪 Experimental |
 
 ### Insights
 
-| Skill                                        | Use it when…                                                          |
-| -------------------------------------------- | --------------------------------------------------------------------- |
-| [session-summary](skills/session-summary) \* | You want to see subagents, models, costs, and durations of a session. |
-| [session-retro](skills/session-retro) \*     | You want evidence-based ideas to improve how a session went.          |
+| Skill                                        | Use it when…                                                          | Status          |
+| -------------------------------------------- | --------------------------------------------------------------------- | --------------- |
+| [session-summary](skills/session-summary) \* | You want to see subagents, models, costs, and durations of a session. | 🧪 Experimental |
+| [session-retro](skills/session-retro) \*     | You want evidence-based ideas to improve how a session went.          | 🧪 Experimental |
 
 ## A typical flow
 
