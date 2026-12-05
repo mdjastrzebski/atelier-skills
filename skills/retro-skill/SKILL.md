@@ -1,6 +1,5 @@
 ---
 name: retro-skill
-disable-model-invocation: true
 description: Use after the agent ran a skill in this session, when the user wants a short retro on that skill ("retro the skill", "how did the skill go"). Gives the status of the skill run, the friction and gaps found, and one top change to the skill for the user to approve.
 ---
 
