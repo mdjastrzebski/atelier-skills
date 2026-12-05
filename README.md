@@ -12,13 +12,14 @@ This links every skill as a global user skill. See [docs/install.md](docs/instal
 
 ## Skills
 
-### Plan
+Skills marked with \* run only when you call them by name (for example, `/handoff-task`).
 
-| Skill                                       | Use it when…                                                             |
-| ------------------------------------------- | ------------------------------------------------------------------------ |
-| [prepare-spec](skills/prepare-spec)         | You have a rough idea and want an approved `SPEC.md` an agent can build. |
-| [prototype-idea](skills/prototype-idea)     | You want a quick spike to see an idea work or explore solutions.         |
-| [prepare-worktree](skills/prepare-worktree) | You want a ready git worktree for parallel work on a branch.             |
+### Define
+
+| Skill                                   | Use it when…                                                             |
+| --------------------------------------- | ------------------------------------------------------------------------ |
+| [prepare-spec](skills/prepare-spec)     | You have a rough idea and want an approved `SPEC.md` an agent can build. |
+| [prototype-idea](skills/prototype-idea) | You want a quick spike to see an idea work or explore solutions.         |
 
 ### Build
 
@@ -27,7 +28,7 @@ This links every skill as a global user skill. See [docs/install.md](docs/instal
 | [implement-spec](skills/implement-spec) | You have a spec (file, paste, or GitHub issue) and want it built and verified.  |
 | [fix-issues](skills/fix-issues)         | You have a list of bugs, TODOs, or review findings to fix one commit at a time. |
 
-### Review and verify
+### Verify
 
 | Skill                                                   | Use it when…                                                      |
 | ------------------------------------------------------- | ----------------------------------------------------------------- |
@@ -35,16 +36,20 @@ This links every skill as a global user skill. See [docs/install.md](docs/instal
 | [verify-in-practice](skills/verify-in-practice)         | You want proof that a change does what it claims, by running it.  |
 | [verify-review-findings](skills/verify-review-findings) | You got review comments and want to know which ones are real.     |
 
-### Share and reflect
+### Collaborate
 
-These skills run only when you call them by name (for example, `/handoff-task`).
+| Skill                                  | Use it when…                                                     |
+| -------------------------------------- | ---------------------------------------------------------------- |
+| [handoff-task](skills/handoff-task) \* | You want copy-ready prompts to hand tasks off to other agents.   |
+| [post-to-gh](skills/post-to-gh) \*     | You want to share session findings as a GitHub comment or issue. |
 
-| Skill                                     | Use it when…                                                          |
-| ----------------------------------------- | --------------------------------------------------------------------- |
-| [handoff-task](skills/handoff-task)       | You want copy-ready prompts to hand tasks off to other agents.        |
-| [post-to-gh](skills/post-to-gh)           | You want to share session findings as a GitHub comment or issue.      |
-| [session-summary](skills/session-summary) | You want to see subagents, models, costs, and durations of a session. |
-| [session-retro](skills/session-retro)     | You want evidence-based ideas to improve how a session went.          |
+### Workspace and insights
+
+| Skill                                        | Use it when…                                                          |
+| -------------------------------------------- | --------------------------------------------------------------------- |
+| [prepare-worktree](skills/prepare-worktree)  | You want a ready git worktree for parallel work on a branch.          |
+| [session-summary](skills/session-summary) \* | You want to see subagents, models, costs, and durations of a session. |
+| [session-retro](skills/session-retro) \*     | You want evidence-based ideas to improve how a session went.          |
 
 ## A typical flow
 
