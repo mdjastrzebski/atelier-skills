@@ -25,18 +25,18 @@ This links every skill as a global user skill. See [docs/install.md](docs/instal
 
 ### Build
 
-| Skill                                   | Status   | Use it when…                                                                    |
-| --------------------------------------- | -------- | ------------------------------------------------------------------------------- |
-| [implement-spec](skills/implement-spec) | ✅ Ready | You have a spec (file, paste, or GitHub issue) and want it built and verified.  |
-| [fix-issues](skills/fix-issues)         | ✅ Ready | You have a list of bugs, TODOs, or review findings to fix one commit at a time. |
+| Skill                                   | Status   | Use it when…                                                                                         |
+| --------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------- |
+| [implement-spec](skills/implement-spec) | ✅ Ready | You have a spec (file, paste, or GitHub issue) and want it built and verified.                       |
+| [fix-issues](skills/fix-issues)         | ✅ Ready | You have bugs, TODOs, or review findings and want each one verified and fixed, one commit at a time. |
 
 ### Verify
 
-| Skill                                                   | Status   | Use it when…                                                      |
-| ------------------------------------------------------- | -------- | ----------------------------------------------------------------- |
-| [summarize-changes](skills/summarize-changes)           | ✅ Ready | You want a one-screen overview of a PR, branch, or local changes. |
-| [verify-in-practice](skills/verify-in-practice)         | ✅ Ready | You want proof that a change does what it claims, by running it.  |
-| [verify-review-findings](skills/verify-review-findings) | ✅ Ready | You got review comments and want to know which ones are real.     |
+| Skill                                                   | Status   | Use it when…                                                                                                     |
+| ------------------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------- |
+| [summarize-changes](skills/summarize-changes)           | ✅ Ready | You want a one-screen overview of a PR, branch, or local changes.                                                |
+| [verify-in-practice](skills/verify-in-practice)         | ✅ Ready | You want proof that a change does what it claims, by running it.                                                 |
+| [verify-review-findings](skills/verify-review-findings) | ✅ Ready | You only want to check which review findings are real, with no code changes (for example, on someone else's PR). |
 
 ### Tooling
 
@@ -59,7 +59,7 @@ This links every skill as a global user skill. See [docs/install.md](docs/instal
 2. `implement-spec` → build it.
 3. `summarize-changes` and `verify-in-practice` → understand and prove the change.
 4. Code review → run a code review skill of your choice (for example, `/code-review` in Claude Code, or Matt Pocock's code review skill).
-5. `verify-review-findings` → filter the review comments, then `fix-issues` → fix the real ones.
+5. `fix-issues` → verify and fix the findings on your change. To only check findings, for example on someone else's PR, use `verify-review-findings`.
 
 ## Contributing
 
