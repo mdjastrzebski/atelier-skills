@@ -1,0 +1,67 @@
+# Atelier Skills
+
+A small set of agent skills for everyday development work with Claude Code and Codex: from a rough idea to a verified, shipped change.
+
+## Quick start
+
+```bash
+node scripts/link-skills.mjs
+```
+
+This links every skill as a global user skill. See [docs/install.md](docs/install.md) for details.
+
+## Skills
+
+- ✅ Ready: well tested in daily use.
+- 🧪 Beta: work in progress, can change.
+- \*: runs only when you call it by name (for example, `/handoff-task`).
+
+### Define
+
+| Skill                                   | Status   | Use it when…                                                             |
+| --------------------------------------- | -------- | ------------------------------------------------------------------------ |
+| [prepare-spec](skills/prepare-spec)     | ✅ Ready | You have a rough idea and want an approved `SPEC.md` an agent can build. |
+| [prototype-idea](skills/prototype-idea) | 🧪 Beta  | You want a quick spike to see an idea work or explore solutions.         |
+
+### Build
+
+| Skill                                   | Status   | Use it when…                                                                                         |
+| --------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------- |
+| [implement-spec](skills/implement-spec) | ✅ Ready | You have a spec (file, paste, or GitHub issue) and want it built and verified.                       |
+| [fix-issues](skills/fix-issues)         | ✅ Ready | You have bugs, TODOs, or review findings and want each one verified and fixed, one commit at a time. |
+
+### Verify
+
+| Skill                                                   | Status   | Use it when…                                                                                                     |
+| ------------------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------- |
+| [summarize-changes](skills/summarize-changes)           | ✅ Ready | You want a one-screen overview of a PR, branch, or local changes.                                                |
+| [verify-in-practice](skills/verify-in-practice)         | ✅ Ready | You want proof that a change does what it claims, by running it.                                                 |
+| [verify-review-findings](skills/verify-review-findings) | ✅ Ready | You only want to check which review findings are real, with no code changes (for example, on someone else's PR). |
+
+### Tooling
+
+| Skill                                       | Status  | Use it when…                                                     |
+| ------------------------------------------- | ------- | ---------------------------------------------------------------- |
+| [prepare-worktree](skills/prepare-worktree) | 🧪 Beta | You want a ready git worktree for parallel work on a branch.     |
+| [handoff-task](skills/handoff-task) \*      | 🧪 Beta | You want copy-ready prompts to hand tasks off to other agents.   |
+| [post-to-gh](skills/post-to-gh) \*          | 🧪 Beta | You want to share session findings as a GitHub comment or issue. |
+
+### Insights
+
+| Skill                                        | Status  | Use it when…                                                          |
+| -------------------------------------------- | ------- | --------------------------------------------------------------------- |
+| [session-summary](skills/session-summary) \* | 🧪 Beta | You want to see subagents, models, costs, and durations of a session. |
+| [session-retro](skills/session-retro) \*     | 🧪 Beta | You want evidence-based ideas to improve how a session went.          |
+
+## A typical flow
+
+1. `prepare-spec` → turn the idea into `SPEC.md`.
+2. `implement-spec` → build it.
+3. `summarize-changes` and `verify-in-practice` → understand and prove the change.
+4. Code review → any review skill (for example, `/code-review` in Claude Code, or Matt Pocock's).
+5. `fix-issues` → verify and fix the findings. To only verify (for example, someone else's PR), use `verify-review-findings`.
+
+## Contributing
+
+- Package manager: pnpm. Run `pnpm format`, `pnpm lint`, and `pnpm test` before you finish a change.
+- Authoring guides: [skills](docs/agent/skill-authoring.md), [scripts](docs/agent/script-authoring.md), [tests](docs/agent/testing.md).
