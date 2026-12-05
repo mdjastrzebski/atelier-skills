@@ -16,7 +16,7 @@ This repo contains agent skills, and the Node.js scripts that these skills use.
 ## Git
 
 - Name branches `<type>/<short-topic>`, for example `feat/retro-skill` or `fix/link-skills-path`. Types: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`.
-- Do not use tool or agent prefixes such as `claude/`.
+- Do not use tool or agent prefixes such as `claude/`. This rule overrides branch names from the session setup, for example a cloud session that tells you to use `claude/<name>`.
 
 ## Layout
 
