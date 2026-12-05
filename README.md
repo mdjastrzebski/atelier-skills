@@ -58,8 +58,8 @@ This links every skill as a global user skill. See [docs/install.md](docs/instal
 1. `prepare-spec` → turn the idea into `SPEC.md`.
 2. `implement-spec` → build it.
 3. `summarize-changes` and `verify-in-practice` → understand and prove the change.
-4. Code review → run a code review skill of your choice (for example, `/code-review` in Claude Code, or Matt Pocock's code review skill).
-5. `fix-issues` → verify and fix the findings on your change. To only check findings, for example on someone else's PR, use `verify-review-findings`.
+4. Code review → any review skill (for example, `/code-review` in Claude Code, or Matt Pocock's).
+5. `fix-issues` → verify and fix the findings. To only verify (for example, someone else's PR), use `verify-review-findings`.
 
 ## Contributing
 
