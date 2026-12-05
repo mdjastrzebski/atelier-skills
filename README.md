@@ -36,18 +36,18 @@ Skills marked with \* run only when you call them by name (for example, `/handof
 | [verify-in-practice](skills/verify-in-practice)         | You want proof that a change does what it claims, by running it.  |
 | [verify-review-findings](skills/verify-review-findings) | You got review comments and want to know which ones are real.     |
 
-### Collaborate
+### Tooling
 
-| Skill                                  | Use it when…                                                     |
-| -------------------------------------- | ---------------------------------------------------------------- |
-| [handoff-task](skills/handoff-task) \* | You want copy-ready prompts to hand tasks off to other agents.   |
-| [post-to-gh](skills/post-to-gh) \*     | You want to share session findings as a GitHub comment or issue. |
+| Skill                                       | Use it when…                                                     |
+| ------------------------------------------- | ---------------------------------------------------------------- |
+| [prepare-worktree](skills/prepare-worktree) | You want a ready git worktree for parallel work on a branch.     |
+| [handoff-task](skills/handoff-task) \*      | You want copy-ready prompts to hand tasks off to other agents.   |
+| [post-to-gh](skills/post-to-gh) \*          | You want to share session findings as a GitHub comment or issue. |
 
-### Workspace and insights
+### Insights
 
 | Skill                                        | Use it when…                                                          |
 | -------------------------------------------- | --------------------------------------------------------------------- |
-| [prepare-worktree](skills/prepare-worktree)  | You want a ready git worktree for parallel work on a branch.          |
 | [session-summary](skills/session-summary) \* | You want to see subagents, models, costs, and durations of a session. |
 | [session-retro](skills/session-retro) \*     | You want evidence-based ideas to improve how a session went.          |
 
@@ -56,7 +56,8 @@ Skills marked with \* run only when you call them by name (for example, `/handof
 1. `prepare-spec` → turn the idea into `SPEC.md`.
 2. `implement-spec` → build it.
 3. `summarize-changes` and `verify-in-practice` → understand and prove the change.
-4. `verify-review-findings` → filter review comments, then `fix-issues` → fix the real ones.
+4. Code review → run a code review skill of your choice (for example, `/code-review` in Claude Code, or Matt Pocock's code review skill).
+5. `verify-review-findings` → filter the review comments, then `fix-issues` → fix the real ones.
 
 ## Contributing
 
