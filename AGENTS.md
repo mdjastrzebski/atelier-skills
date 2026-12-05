@@ -13,6 +13,11 @@ This repo contains agent skills, and the Node.js scripts that these skills use.
 - Package manager: pnpm.
 - Before you finish a change, run `pnpm format`, `pnpm lint`, and `pnpm test`. Fix all errors and warnings.
 
+## Git
+
+- Name branches `<type>/<short-topic>`, for example `feat/retro-skill` or `fix/link-skills-path`. Types: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`.
+- Do not use tool or agent prefixes such as `claude/`.
+
 ## Layout
 
 - `skills/<skill-name>/`: one folder for each skill. Scripts that only one skill uses go in `skills/<skill-name>/scripts/`.
