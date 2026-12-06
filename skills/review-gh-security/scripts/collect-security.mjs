@@ -11,7 +11,8 @@ open secret scanning alerts (without secret values), Dependabot alerts setting,
 private vulnerability reporting, default branch protection and rules,
 and the default GITHUB_TOKEN permissions of workflows.
 
-Each source has a status: ok, disabled, not_found, no_access, or error.`;
+Each source has a status: ok, disabled, not_found, no_access, blocked, or error.
+blocked: a network proxy (for example, in a cloud agent session) refused the request.`;
 
 const GH_TIMEOUT_MS = 60_000;
 const PAGE_SIZE = 100;
@@ -301,6 +302,9 @@ function callApi(endpoint) {
 function classifyFailure(output) {
   const httpStatus = Number(/\(HTTP (\d{3})\)/.exec(output)?.[1]);
   const text = output.toLowerCase();
+  if (/not permitted through this proxy/.test(text)) {
+    return 'blocked';
+  }
   if (/disabled|not enabled|no analysis found|advanced security must be enabled/.test(text)) {
     return 'disabled';
   }

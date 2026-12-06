@@ -137,6 +137,26 @@ test('reports missing features and access per source without failing', () => {
   assert.equal(result.alerts.secretScanning.message, 'gh: Server Error (HTTP 500)');
 });
 
+test('reports a request that a network proxy refused as blocked', () => {
+  const root = setup();
+  respondWithBaseRepo(root);
+  respondError(
+    root,
+    alertsEndpoint('secret-scanning/alerts?state=open&hide_secret=true', 1),
+    'gh: Access to this GitHub API path is not permitted through this proxy. (HTTP 403)',
+  );
+  respondError(
+    root,
+    `repos/${REPO}/actions/permissions/workflow`,
+    'gh: Access to this GitHub Actions path is not permitted through this proxy. (HTTP 403)',
+  );
+
+  const result = runJson(root, [REPO]);
+
+  assert.equal(result.alerts.secretScanning.status, 'blocked');
+  assert.equal(result.checks.workflowPermissions.status, 'blocked');
+});
+
 test('reads all pages and marks the list truncated after the page limit', () => {
   const root = setup();
   respondWithBaseRepo(root);
